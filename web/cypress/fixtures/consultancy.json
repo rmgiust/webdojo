@@ -1,0 +1,41 @@
+{
+  "personal": {
+    "nome": "Fernando Papito",
+    "email": "papito@teste.com.br",
+    "phone": "11 99999-1000",
+    "consultancyType": "Individual",
+    "personType": "cpf",
+    "document": "50037876007",
+    "discoveryChannels": [
+      "Instagram",
+      "LinkedIn",
+      "Udemy",
+      "YouTube",
+      "Indicação de Amigo"
+    ],
+    "file": "cypress/fixtures/document.pdf",
+    "desciption": "Gostaria de receber consultoria para melhorar meu desempenho em testes automatizados.",
+    "techs": [
+      "Cypress",
+      "Playwright"
+    ],
+    "terms": true
+  },
+  "company": {
+    "nome": "Fernando Papito",
+    "email": "papito@teste.com.br",
+    "phone": "11 99999-1000",
+    "consultancyType": "In Company",
+    "personType": "cnpj",
+    "document": "12947133000159",
+    "discoveryChannels": [
+      "LinkedIn"
+    ],
+    "file": "cypress/fixtures/document.pdf",
+    "description": "Gostaria de receber consultoria para melhorar meu desempenho em testes automatizados.",
+    "techs": [
+      "Cypress"
+    ],
+    "terms": true
+  }
+}

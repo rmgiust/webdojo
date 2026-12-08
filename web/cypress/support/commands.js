@@ -23,6 +23,9 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+import 'cypress-real-events' // Importa o plugin cypress-real-events para simular eventos reais do usuário, como hover, click, etc. Esse plugin é necessário para simular o hover no Cypress, pois ele não possui uma função nativa para isso.
+
 Cypress.Commands.add('start', () => {
     cy.viewport(1449, 900)
     cy.visit('http://localhost:3000')
@@ -43,4 +46,10 @@ Cypress.Commands.add('goTo', (buttonName, pageTitle) => {
 
     cy.contains('h1', pageTitle)
         .should('be.visible')
+})
+// Helper 
+// Para testes em que o usuário é o mesmo, podemos criar um comando para logar o usuário, assim não precisamos repetir o código de login em cada teste, e caso o login mude, basta alterar o comando e todos os testes que usam esse comando serão atualizados automaticamente.
+Cypress.Commands.add('login', ()=> {
+    cy.start()
+    cy.submitLoginForm('papito@webdojo.com', 'katana123')
 })

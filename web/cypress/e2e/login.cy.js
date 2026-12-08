@@ -1,8 +1,8 @@
 describe('Login', () => {
   it('Deve logar com sucesso', () => {
-    cy.start()
-    cy.submitLoginForm('papito@webdojo.com', 'katana123')
-
+    /* cy.start()
+    cy.submitLoginForm('papito@webdojo.com', 'katana123') */
+    cy.login()
     cy.get('[data-cy="user-name"]')
       .should('be.visible')
       .and('have.text', 'Fernando Papito')
@@ -21,9 +21,9 @@ describe('Login', () => {
   })
 
   it('Não deve logar com e-mail inválido', () => {
-    cy.start()
+    // Não colocado cy.login pois o login é feito com e-mail inválido, então não podemos usar o comando de login que já tem o e-mail correto.
+    cy.visit('http://localhost:3000')
     cy.submitLoginForm('papito2@webdojo.com', 'katana123')
-
     cy.contains('button', 'Entrar').click()
     cy.contains('Acesso negado! Tente novamente.')
       .should('be.visible')
